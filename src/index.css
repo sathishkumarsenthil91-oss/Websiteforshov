@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --bg-main: #ebf0f7;
+  --bg-surface: #ebf0f7;
+  --bg-surface-subtle: #e2e8f3;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --neu-shadow-dark: #c5d0e3;
+  --neu-shadow-light: #ffffff;
+  --neu-border: rgba(255, 255, 255, 0.7);
+  color-scheme: light;
+}
+
+.dark {
+  --bg-main: #0f1420;
+  --bg-surface: #141b2b;
+  --bg-surface-subtle: #0f1522;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --neu-shadow-dark: #080b12;
+  --neu-shadow-light: #1e2840;
+  --neu-border: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
+
+html, body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+code, kbd, samp, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+
+/* === NEOMORPHISM UTILITY SUITE === */
+
+/* Standard Extruded Card / Container */
+.neu-card {
+  background: var(--bg-surface);
+  box-shadow: 8px 8px 18px var(--neu-shadow-dark), -8px -8px 18px var(--neu-shadow-light);
+  border: 1px solid var(--neu-border);
+}
+
+.neu-card-sm {
+  background: var(--bg-surface);
+  box-shadow: 4px 4px 10px var(--neu-shadow-dark), -4px -4px 10px var(--neu-shadow-light);
+  border: 1px solid var(--neu-border);
+}
+
+.neu-card-lg {
+  background: var(--bg-surface);
+  box-shadow: 14px 14px 30px var(--neu-shadow-dark), -14px -14px 30px var(--neu-shadow-light);
+  border: 1px solid var(--neu-border);
+}
+
+/* Sunken / Inset Well (Inputs, Depressed Panels, Active States) */
+.neu-inset, .neu-sunken {
+  background: var(--bg-surface-subtle);
+  box-shadow: inset 4px 4px 8px var(--neu-shadow-dark), inset -4px -4px 8px var(--neu-shadow-light);
+}
+
+.neu-inset-sm {
+  background: var(--bg-surface-subtle);
+  box-shadow: inset 2px 2px 5px var(--neu-shadow-dark), inset -2px -2px 5px var(--neu-shadow-light);
+}
+
+.neu-inset-deep {
+  background: var(--bg-surface-subtle);
+  box-shadow: inset 6px 6px 12px var(--neu-shadow-dark), inset -6px -6px 12px var(--neu-shadow-light);
+}
+
+/* Tactile Interactive Buttons */
+.neu-btn {
+  background: var(--bg-surface);
+  box-shadow: 5px 5px 12px var(--neu-shadow-dark), -5px -5px 12px var(--neu-shadow-light);
+  border: 1px solid var(--neu-border);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neu-btn:hover {
+  box-shadow: 6px 6px 14px var(--neu-shadow-dark), -6px -6px 14px var(--neu-shadow-light);
+  filter: brightness(1.02);
+}
+
+.neu-btn:active, .neu-btn.active {
+  box-shadow: inset 3px 3px 6px var(--neu-shadow-dark), inset -3px -3px 6px var(--neu-shadow-light);
+  transform: translateY(1px);
+}
+
+/* Google Branded Neomorphic Auth Button */
+.neu-btn-google {
+  background: var(--bg-surface);
+  box-shadow: 5px 5px 13px var(--neu-shadow-dark), -5px -5px 13px var(--neu-shadow-light);
+  border: 1px solid var(--neu-border);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neu-btn-google:hover {
+  box-shadow: 6px 6px 16px var(--neu-shadow-dark), -6px -6px 16px var(--neu-shadow-light);
+  filter: brightness(1.02);
+}
+
+.neu-btn-google:active {
+  box-shadow: inset 3px 3px 7px var(--neu-shadow-dark), inset -3px -3px 7px var(--neu-shadow-light);
+  transform: translateY(1px);
+}
+
+/* Primary Indigo Embossed Button */
+.neu-btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: #ffffff;
+  box-shadow: 5px 5px 14px rgba(79, 70, 229, 0.35), -4px -4px 10px var(--neu-shadow-light);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.15s ease;
+}
+
+.neu-btn-primary:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  box-shadow: 6px 6px 16px rgba(79, 70, 229, 0.45), -4px -4px 10px var(--neu-shadow-light);
+}
+
+.neu-btn-primary:active {
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.4), inset -2px -2px 4px rgba(255, 255, 255, 0.2);
+  transform: translateY(1px);
+}
+
+/* Emerald / Green Embossed Button */
+.neu-btn-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 5px 5px 14px rgba(16, 185, 129, 0.35), -4px -4px 10px var(--neu-shadow-light);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.15s ease;
+}
+
+.neu-btn-success:active {
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.4), inset -2px -2px 4px rgba(255, 255, 255, 0.2);
+  transform: translateY(1px);
+}
+
+/* Rose / Red Embossed Button */
+.neu-btn-danger {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  color: #ffffff;
+  box-shadow: 5px 5px 14px rgba(244, 63, 94, 0.35), -4px -4px 10px var(--neu-shadow-light);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.15s ease;
+}
+
+.neu-btn-danger:active {
+  box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.4), inset -2px -2px 4px rgba(255, 255, 255, 0.2);
+  transform: translateY(1px);
+}
+
+/* Amber / Warning Embossed Button */
+.neu-btn-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  box-shadow: 5px 5px 14px rgba(245, 158, 11, 0.35), -4px -4px 10px var(--neu-shadow-light);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.15s ease;
+}
+
+/* Neomorphic Form Inputs */
+.neu-input {
+  background: var(--bg-surface-subtle);
+  color: var(--text-main);
+  box-shadow: inset 3px 3px 6px var(--neu-shadow-dark), inset -3px -3px 6px var(--neu-shadow-light);
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.neu-input:focus {
+  outline: none;
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: inset 4px 4px 8px var(--neu-shadow-dark), inset -4px -4px 8px var(--neu-shadow-light), 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Neomorphic Pill & Badge */
+.neu-pill {
+  background: var(--bg-surface);
+  box-shadow: 3px 3px 7px var(--neu-shadow-dark), -3px -3px 7px var(--neu-shadow-light);
+  border: 1px solid var(--neu-border);
+}
+
+.neu-pill-active {
+  background: var(--bg-surface-subtle);
+  box-shadow: inset 2px 2px 5px var(--neu-shadow-dark), inset -2px -2px 5px var(--neu-shadow-light);
+}
+
+@keyframes pulse-laser {
+  0% {
+    top: 10%;
+    opacity: 0.8;
+  }
+  50% {
+    top: 90%;
+    opacity: 1;
+  }
+  100% {
+    top: 10%;
+    opacity: 0.8;
+  }
+}
+
+.animate-laser {
+  animation: pulse-laser 2s ease-in-out infinite;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "SHOV",
+  "description": "SHOV Smart Digital ID and Role-Based Academic Management System with multi-tier access for Students, Staff, HODs, VP, and Principal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
